@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saluti e Risposte — Trainer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 600px;
+    padding: 24px 20px;
+  }
+
+  /* ─── BANNER ─── */
+  .banner {
+    background: #8B0000;
+    padding: 22px 30px 14px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(139,0,0,0.4);
+    margin-bottom: 6px;
+  }
+  .banner h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .banner-sub {
+    background: #8B0000;
+    padding: 0 30px 16px;
+    text-align: center;
+  }
+  .banner-sub span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ─── MENU ─── */
+  .menu-intro {
+    font-size: 16px;
+    color: #ccc;
+    text-align: center;
+    line-height: 1.7;
+    margin: 30px 0;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .toggle-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #999;
+  }
+  .toggle-label.active { color: #4CAF50; }
+  .toggle-label.active-type { color: #E65100; }
+  .toggle-btn {
+    width: 50px;
+    height: 26px;
+    border-radius: 13px;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 3px;
+    transition: left 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .menu-btn {
+    display: block;
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 16px 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+  .menu-btn:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  .menu-btn-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .menu-btn-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* ─── TRAINING ─── */
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid #555;
+    color: #999;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .counter {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #777;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 3px;
+    background: #333;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+  .phase-tag {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .phase-tag span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .scenario-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .scenario-character {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .scenario-it {
+    font-size: 16px;
+    color: #e0e0e0;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .scenario-en {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .prompt-text {
+    font-size: 15px;
+    color: #ccc;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .choice-btn {
+    display: block;
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 15px;
+    color: #e0e0e0;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.07);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-feedback {
+    margin-top: 6px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .choice-rank {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #666;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .type-row {
+    display: flex;
+    gap: 8px;
+  }
+  .type-input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 14px 16px;
+    color: #e0e0e0;
+    font-size: 15px;
+    font-family: 'Crimson Pro', Georgia, serif;
+    outline: none;
+  }
+  .type-input:focus { border-color: rgba(255,255,255,0.3); }
+  .type-submit {
+    border: none;
+    border-radius: 4px;
+    padding: 14px 20px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .type-result {
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 4px;
+  }
+  .type-result-label {
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 4px;
+  }
+  .type-result-text {
+    font-size: 13px;
+    color: #ccc;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .next-btn {
+    display: block;
+    margin: 20px auto 0;
+    border: none;
+    padding: 12px 36px;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+    font-weight: 600;
+  }
+
+  /* ─── RESULTS ─── */
+  .results-title {
+    font-family: 'DM Sans', sans-serif;
+    color: #8B0000;
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .results-sub {
+    font-family: 'DM Sans', sans-serif;
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 32px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 36px; font-weight: 700; }
+  .stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+  }
+  .result-row {
+    background: rgba(255,255,255,0.04);
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    border-radius: 2px;
+  }
+  .result-char {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 3px;
+  }
+  .result-chosen {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .result-best {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #888;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .restart-btn {
+    display: block;
+    margin: 24px auto 0;
+    background: #8B0000;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 3px;
+    font-size: 15px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .text-center { text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA — Every phrase gets at least one starring scenario
+// ═══════════════════════════════════════════════════
+const SCENARIOS = [
+
+  // ══════════════════════════════════════
+  // SECTION A: OPENING GREETINGS
+  // ══════════════════════════════════════
+
+  // ★ CIAO
+  {
+    phase: "greeting",
+    situation: "Sei a Roma. Entri nel tuo bar preferito e vedi il tuo amico Paolo seduto al bancone.",
+    situationEn: "You're in Rome. You walk into your favorite bar and see your friend Paolo at the counter.",
+    character: "Paolo — amico",
+    choices: [
+      { text: "Ciao, Paolo!", rank: 1, feedback: "Perfetto! Ciao is exactly right with a friend in a casual setting." },
+      { text: "Buongiorno, Paolo.", rank: 3, feedback: "Too formal for a friend at a bar. Buongiorno is for strangers or formal settings." },
+      { text: "Salve, Paolo.", rank: 2, feedback: "Not wrong, but salve is more neutral — a bit distant for a friend you know well." },
+    ],
+    bestAnswer: "Ciao, Paolo!"
+  },
+
+  // ★ CIAO CIAO
+  {
+    phase: "greeting",
+    situation: "Stai uscendo dalla casa della tua amica Chiara a Firenze dopo una serata insieme. È mezzanotte.",
+    situationEn: "You're leaving your friend Chiara's house in Florence after an evening together. It's midnight.",
+    character: "Chiara — amica",
+    choices: [
+      { text: "Ciao ciao, a presto!", rank: 1, feedback: "Perfetto! Ciao ciao is warm and natural when saying goodbye to a friend." },
+      { text: "Arrivederci, Chiara.", rank: 3, feedback: "Way too formal for a close friend! She'd think you were being sarcastic." },
+      { text: "Ciao, ci vediamo!", rank: 2, feedback: "Good, but ciao ciao has that extra warmth after a nice evening together." },
+    ],
+    bestAnswer: "Ciao ciao, a presto!"
+  },
+
+  // ★ BUONGIORNO
+  {
+    phase: "greeting",
+    situation: "Sono le 10 di mattina. Entri in un negozio di scarpe elegante vicino al Duomo di Milano.",
+    situationEn: "It's 10 AM. You enter an elegant shoe store near the Duomo in Milan.",
+    character: "Commessa — shop assistant you don't know",
+    choices: [
+      { text: "Buongiorno!", rank: 1, feedback: "Perfetto! Buongiorno is the right call entering a shop in the morning, especially a nice one." },
+      { text: "Ciao!", rank: 3, feedback: "Too informal for a shop you've never been to. The commessa might find it a bit rude." },
+      { text: "Salve!", rank: 2, feedback: "Acceptable — salve works as a safe middle ground, but buongiorno is more polished here." },
+    ],
+    bestAnswer: "Buongiorno!"
+  },
+
+  // ★ BUONASERA
+  {
+    phase: "greeting",
+    situation: "Sono le 19:00. Arrivi a una cena a casa dei genitori della tua ragazza a Verona.",
+    situationEn: "It's 7 PM. You arrive at dinner at your girlfriend's parents' house in Verona.",
+    character: "I genitori della tua ragazza — her parents",
+    choices: [
+      { text: "Buonasera!", rank: 1, feedback: "Perfetto! Buonasera is respectful and appropriate for the evening with people you should show respect to." },
+      { text: "Ciao a tutti!", rank: 3, feedback: "Too casual for your girlfriend's parents, especially the first few times. Show some rispetto!" },
+      { text: "Salve!", rank: 2, feedback: "Not bad, but buonasera shows more warmth and formality — exactly what this situation calls for." },
+    ],
+    bestAnswer: "Buonasera!"
+  },
+
+  // ★ SALVE
+  {
+    phase: "greeting",
+    situation: "Sei a Napoli. Chiedi indicazioni a un uomo sulla cinquantina che aspetta l'autobus.",
+    situationEn: "You're in Naples. You ask directions from a man in his fifties waiting for the bus.",
+    character: "Sconosciuto — stranger on the street",
+    choices: [
+      { text: "Salve, mi scusi...", rank: 1, feedback: "Perfetto! Salve + mi scusi is the ideal combo for a stranger — polite but not stiff." },
+      { text: "Ciao, scusa...", rank: 3, feedback: "Too casual for a stranger who's older than you. Stick with salve or buongiorno." },
+      { text: "Buongiorno, mi scusi...", rank: 2, feedback: "Also good! Slightly more formal than needed on the street, but perfectly fine." },
+    ],
+    bestAnswer: "Salve, mi scusi..."
+  },
+
+  // ★ SALVE (second scenario — entering a café)
+  {
+    phase: "greeting",
+    situation: "Entri in una pasticceria a Lecce. Non ci sei mai stato. La signora dietro il bancone ti guarda.",
+    situationEn: "You enter a pastry shop in Lecce. You've never been here. The woman behind the counter looks at you.",
+    character: "Pasticcera — shopkeeper you don't know",
+    choices: [
+      { text: "Salve! Volevo un cornetto, per favore.", rank: 1, feedback: "Perfetto! Salve is the ideal middle-ground greeting for a shopkeeper you don't know." },
+      { text: "Ehilà! Un cornetto!", rank: 3, feedback: "Ehilà is too casual and familiar for someone you've never met in their shop." },
+      { text: "Buongiorno! Un cornetto, per favore.", rank: 2, feedback: "Also fine! Buongiorno is slightly more formal but works. Salve feels more natural here." },
+    ],
+    bestAnswer: "Salve! Volevo un cornetto, per favore."
+  },
+
+  // ★ EHI
+  {
+    phase: "greeting",
+    situation: "Sei seduto a un tavolo fuori a Trastevere. Vedi passare la tua amica Giulia che non ti ha visto.",
+    situationEn: "You're sitting at a table outside in Trastevere. You see your friend Giulia walk by without noticing you.",
+    character: "Giulia — amica, getting her attention",
+    choices: [
+      { text: "Ehi, Giulia!", rank: 1, feedback: "Perfetto! Ehi is exactly how you'd get a friend's attention casually — like calling out 'hey!'" },
+      { text: "Salve, Giulia!", rank: 3, feedback: "Salve is too polite and distant for calling out to a friend on the street." },
+      { text: "Ciao, Giulia!", rank: 2, feedback: "Works, but ehi has that calling-out energy that fits better when she hasn't seen you yet." },
+    ],
+    bestAnswer: "Ehi, Giulia!"
+  },
+
+  // ★ EHILÀ
+  {
+    phase: "greeting",
+    situation: "Sei a Bologna. Vedi il tuo compagno di università Matteo dall'altra parte della piazza.",
+    situationEn: "You're in Bologna. You spot your university buddy Matteo across the piazza.",
+    character: "Matteo — close friend, same age",
+    choices: [
+      { text: "Ehilà, Matteo!", rank: 1, feedback: "Perfetto! Ehilà is great for a casual, enthusiastic greeting with a close friend your age." },
+      { text: "Buongiorno, Matteo!", rank: 3, feedback: "Much too formal for a university friend! He'd probably laugh at you." },
+      { text: "Ciao, Matteo!", rank: 2, feedback: "Totally fine, but ehilà captures that excited surprise of bumping into someone better." },
+    ],
+    bestAnswer: "Ehilà, Matteo!"
+  },
+
+  // ★ PRONTO
+  {
+    phase: "greeting",
+    situation: "Il tuo telefono squilla. È un numero che non riconosci.",
+    situationEn: "Your phone rings. It's a number you don't recognize.",
+    character: "Sconosciuto — unknown caller",
+    choices: [
+      { text: "Pronto?", rank: 1, feedback: "Perfetto! Pronto is THE way to answer the phone in Italy. Nothing else sounds natural." },
+      { text: "Ciao?", rank: 3, feedback: "Italians don't answer the phone with ciao — especially not an unknown number!" },
+      { text: "Buongiorno?", rank: 2, feedback: "You might hear this occasionally in very formal business contexts, but pronto is the standard." },
+    ],
+    bestAnswer: "Pronto?"
+  },
+
+  // ══════════════════════════════════════
+  // SECTION B: HOW ARE YOU FOLLOW-UPS
+  // ══════════════════════════════════════
+
+  // ★ COME STAI?
+  {
+    phase: "followup",
+    situation: "Vedi la tua amica Lucia alla fermata dell'autobus a Torino. Vi vedete spesso.",
+    situationEn: "You see your friend Lucia at the bus stop in Turin. You see each other often.",
+    character: "Lucia — amica, regular contact",
+    choices: [
+      { text: "Ciao Lucia! Come stai?", rank: 1, feedback: "Perfetto! Come stai is the natural, go-to question for a friend you see regularly." },
+      { text: "Come te la passi?", rank: 3, feedback: "Too heavy for someone you see all the time. Come te la passi implies you haven't connected in a while." },
+      { text: "Come va?", rank: 2, feedback: "Also natural! But come stai is the classic friend-to-friend check-in." },
+    ],
+    bestAnswer: "Ciao Lucia! Come stai?"
+  },
+
+  // ★ COME STA? (formal)
+  {
+    phase: "followup",
+    situation: "Incontri la tua vicina di casa, la signora Bianchi, sulle scale del palazzo a Genova.",
+    situationEn: "You run into your neighbor, signora Bianchi, on the stairs of your building in Genoa.",
+    character: "Signora Bianchi — older neighbor",
+    choices: [
+      { text: "Buongiorno, signora. Come sta?", rank: 1, feedback: "Perfetto! Come sta with the Lei form shows the right respect for an older neighbor." },
+      { text: "Come butta?", rank: 3, feedback: "Absolutely not! Come butta is slang for close friends. The signora would be shocked." },
+      { text: "Come va?", rank: 2, feedback: "Come va is more neutral and can work, but come sta is more appropriate and respectful with an older person." },
+    ],
+    bestAnswer: "Buongiorno, signora. Come sta?"
+  },
+
+  // ★ COME VA?
+  {
+    phase: "followup",
+    situation: "Incontri il tuo collega Fabio alla macchinetta del caffè in ufficio. Lo vedi quasi ogni giorno.",
+    situationEn: "You run into your colleague Fabio at the coffee machine at work. You see him almost every day.",
+    character: "Fabio — collega, daily",
+    choices: [
+      { text: "Ehi, Fabio. Come va?", rank: 1, feedback: "Perfetto! Come va is casual and quick — perfect for a daily colleague at the coffee machine." },
+      { text: "Cosa mi racconti di bello?", rank: 3, feedback: "You see him every day! Cosa mi racconti implies it's been a while and you want a real story." },
+      { text: "Tutto bene?", rank: 2, feedback: "Also great for a quick daily check-in. Come va is just slightly more conversational." },
+    ],
+    bestAnswer: "Ehi, Fabio. Come va?"
+  },
+
+  // ★ COME VA LA VITA?
+  {
+    phase: "followup",
+    situation: "Sei a un matrimonio a Ravenna. Vedi il tuo vecchio coinquilino Alberto che non vedi da un anno.",
+    situationEn: "You're at a wedding in Ravenna. You see your old roommate Alberto whom you haven't seen in a year.",
+    character: "Alberto — ex-coinquilino, one year apart",
+    choices: [
+      { text: "Alberto! Come va la vita?", rank: 1, feedback: "Perfetto! Come va la vita is warm and genuine — perfect for someone you haven't seen in a long time." },
+      { text: "Tutto bene?", rank: 3, feedback: "Too quick for someone you haven't seen in a year! He deserves more than a surface check-in." },
+      { text: "Come stai?", rank: 2, feedback: "Fine, but come va la vita captures the weight of not seeing someone for a year much better." },
+    ],
+    bestAnswer: "Alberto! Come va la vita?"
+  },
+
+  // ★ TUTTO BENE?
+  {
+    phase: "followup",
+    situation: "Hai salutato il tuo collega Andrea in ufficio a Torino. Lo vedi ogni giorno, è un lunedì mattina.",
+    situationEn: "You've greeted your colleague Andrea at the office in Turin. You see him every day, it's Monday morning.",
+    character: "Andrea — collega, daily contact",
+    choices: [
+      { text: "Tutto bene?", rank: 1, feedback: "Perfetto! Quick, casual check-in — perfect for someone you see every day." },
+      { text: "Come te la passi?", rank: 3, feedback: "Too deep for someone you literally saw Friday! This implies real time has passed." },
+      { text: "Come va?", rank: 2, feedback: "Also good! Slightly more conversational than tutto bene, but both work for a daily colleague." },
+    ],
+    bestAnswer: "Tutto bene?"
+  },
+
+  // ★ TUTTO A POSTO?
+  {
+    phase: "followup",
+    situation: "Il tuo amico Riccardo ha avuto un piccolo incidente in motorino la settimana scorsa. Lo vedi al bar.",
+    situationEn: "Your friend Riccardo had a minor scooter accident last week. You see him at the bar.",
+    character: "Riccardo — amico, had an accident recently",
+    choices: [
+      { text: "Ehi, Riccardo! Tutto a posto?", rank: 1, feedback: "Perfetto! Tutto a posto has that 'is everything okay now?' energy — ideal when you know something happened." },
+      { text: "Che si dice?", rank: 3, feedback: "Too casual and vague when you know he had an accident. Show you're checking on him specifically." },
+      { text: "Come stai?", rank: 2, feedback: "Works, but tutto a posto more directly asks if things are back in order after his incident." },
+    ],
+    bestAnswer: "Ehi, Riccardo! Tutto a posto?"
+  },
+
+  // ★ COME TE LA PASSI?
+  {
+    phase: "followup",
+    situation: "Sei tornato a Perugia dopo due anni. Incontri la tua vecchia amica Francesca al mercato.",
+    situationEn: "You're back in Perugia after two years. You run into your old friend Francesca at the market.",
+    character: "Francesca — old friend, 2 years apart",
+    choices: [
+      { text: "Francesca! Come te la passi?", rank: 1, feedback: "Perfetto! Come te la passi implies you haven't seen them in a while and you genuinely want to know how their life is going." },
+      { text: "Tutto a posto?", rank: 3, feedback: "Too quick and surface-level for someone you haven't seen in two years." },
+      { text: "Come va la vita?", rank: 2, feedback: "Also great for this situation! Come te la passi is slightly more personal and intimate." },
+    ],
+    bestAnswer: "Francesca! Come te la passi?"
+  },
+
+  // ★ COME BUTTA?
+  {
+    phase: "followup",
+    situation: "Sei al bar con i tuoi amici più stretti a Roma. Arriva Gianluca, l'ultimo del gruppo.",
+    situationEn: "You're at the bar with your closest friends in Rome. Gianluca, the last of the group, arrives.",
+    character: "Gianluca — close friend, inner circle",
+    choices: [
+      { text: "Come butta?", rank: 1, feedback: "Perfetto! Come butta is slang for close friends — exactly this tight-group situation." },
+      { text: "Come sta?", rank: 3, feedback: "Come sta is the formal Lei form. Your best friend would think you've lost your mind!" },
+      { text: "Che si dice?", rank: 2, feedback: "Also great among close friends! Similar energy to come butta, slightly less slangy." },
+    ],
+    bestAnswer: "Come butta?"
+  },
+
+  // ★ COSA MI RACCONTI DI BELLO?
+  {
+    phase: "followup",
+    situation: "Chiami il tuo amico Davide al telefono. Non vi sentite da un mese.",
+    situationEn: "You call your friend Davide on the phone. You haven't spoken in a month.",
+    character: "Davide — friend, phone call after a month",
+    choices: [
+      { text: "Cosa mi racconti di bello?", rank: 1, feedback: "Perfetto! This is an invitation to really talk — ideal for a phone catch-up after time apart." },
+      { text: "Tutto bene?", rank: 3, feedback: "Too quick for a catch-up call. This is a surface check-in, not a conversation opener." },
+      { text: "Come vanno le cose?", rank: 2, feedback: "Good choice! Warm and interested, though cosa mi racconti is more conversational for a phone call." },
+    ],
+    bestAnswer: "Cosa mi racconti di bello?"
+  },
+
+  // ★ CHE MI RACCONTI?
+  {
+    phase: "followup",
+    situation: "Incontri la tua amica Marta a una festa a casa di amici comuni a Catania. Non vi vedete da qualche mese.",
+    situationEn: "You run into your friend Marta at a house party of mutual friends in Catania. You haven't seen each other in a few months.",
+    character: "Marta — amica, a few months apart",
+    choices: [
+      { text: "Marta! Ciao! Che mi racconti?", rank: 1, feedback: "Perfetto! Che mi racconti is the perfect casual-but-interested opener at a party when you haven't caught up." },
+      { text: "Come sta?", rank: 3, feedback: "Way too formal for a friend at a party. And you'd need stai, not sta — she's not your boss!" },
+      { text: "Come te la passi?", rank: 2, feedback: "Works too, but che mi racconti has a lighter, more party-appropriate energy." },
+    ],
+    bestAnswer: "Marta! Ciao! Che mi racconti?"
+  },
+
+  // ★ CHE SI DICE?
+  {
+    phase: "followup",
+    situation: "Arrivi alla partitella di calcetto del giovedì sera con i tuoi amici a Bari.",
+    situationEn: "You arrive at your Thursday evening pickup soccer game with your friends in Bari.",
+    character: "Il gruppo — your soccer friends",
+    choices: [
+      { text: "Ragazzi! Che si dice?", rank: 1, feedback: "Perfetto! Che si dice is casual and group-friendly — exactly right for your regular crew." },
+      { text: "Come vanno le cose?", rank: 3, feedback: "Too deep and personal for a group greeting at a weekly game. Keep it light!" },
+      { text: "Come butta?", rank: 2, feedback: "Also casual and fun, but che si dice works better as a group greeting." },
+    ],
+    bestAnswer: "Ragazzi! Che si dice?"
+  },
+
+  // ★ COME VANNO LE COSE?
+  {
+    phase: "followup",
+    situation: "Incontri tuo cugino Stefano alla cena di famiglia di Pasqua a Palermo. Non lo vedi da Natale.",
+    situationEn: "You see your cousin Stefano at the Easter family dinner in Palermo. You haven't seen him since Christmas.",
+    character: "Stefano — cugino, family dinner",
+    choices: [
+      { text: "Stefano! Come vanno le cose?", rank: 1, feedback: "Perfetto! Come vanno le cose is warm and genuine — perfect for family you haven't seen in a while." },
+      { text: "Che si dice?", rank: 3, feedback: "A bit too casual and vague for a family reunion where you actually want to catch up." },
+      { text: "Come stai?", rank: 2, feedback: "Fine, but come vanno le cose shows more genuine interest in what's been happening in his life." },
+    ],
+    bestAnswer: "Stefano! Come vanno le cose?"
+  },
+
+  // ══════════════════════════════════════
+  // SECTION C: RESPONSES
+  // ══════════════════════════════════════
+
+  // ★ BENE, GRAZIE
+  {
+    phase: "response",
+    situation: "La signora del negozio di alimentari a Siena ti chiede 'Come va?' con un sorriso gentile.",
+    situationEn: "The lady at the grocery shop in Siena asks 'Come va?' with a kind smile.",
+    character: "Tu — scambio cortese al negozio",
+    choices: [
+      { text: "Bene, grazie! E Lei?", rank: 1, feedback: "Perfetto! Polite, warm, and you used Lei — exactly right for a shopkeeper." },
+      { text: "Si tira avanti.", rank: 3, feedback: "Too heavy for a quick exchange at a shop. She's being friendly, keep it light." },
+      { text: "Non c'è male, grazie.", rank: 2, feedback: "Fine, though bene grazie is the most natural for this kind of brief, polite exchange." },
+    ],
+    bestAnswer: "Bene, grazie! E Lei?"
+  },
+
+  // ★ BENONE
+  {
+    phase: "response",
+    situation: "La tua amica Elena ti chiede 'Come stai?' — Hai appena superato un esame difficile e sei molto contento.",
+    situationEn: "Your friend Elena asks 'Come stai?' — You just passed a difficult exam and you're really happy.",
+    character: "Tu — hai superato un esame!",
+    choices: [
+      { text: "Benone! Ho passato l'esame!", rank: 1, feedback: "Perfetto! Benone is enthusiastic and upbeat — stronger than bene but less dramatic than alla grande. Great for good news." },
+      { text: "Bene, grazie.", rank: 3, feedback: "You just passed a hard exam and you say bene grazie? Show some excitement!" },
+      { text: "Alla grande!", rank: 2, feedback: "Also works! But benone fits slightly better — you're happy about a specific thing, not everything in life being amazing." },
+    ],
+    bestAnswer: "Benone! Ho passato l'esame!"
+  },
+
+  // ★ ALLA GRANDE
+  {
+    phase: "response",
+    situation: "La tua amica Valentina ti chiede 'Come te la passi?' — Hai appena ricevuto una promozione e tutto va benissimo.",
+    situationEn: "Your friend Valentina asks 'Come te la passi?' — You just got promoted and everything is going great.",
+    character: "Tu — promozione al lavoro!",
+    choices: [
+      { text: "Alla grande! Ho avuto una promozione!", rank: 1, feedback: "Perfetto! Alla grande matches your excitement and gives her something to react to." },
+      { text: "Bene, grazie.", rank: 3, feedback: "You just got promoted and that's all you say? Way too flat! Share your excitement!" },
+      { text: "Benone!", rank: 2, feedback: "Good energy, but alla grande is more expressive — you're on top of the world, show it!" },
+    ],
+    bestAnswer: "Alla grande! Ho avuto una promozione!"
+  },
+
+  // ★ TUTTO BENE (as response)
+  {
+    phase: "response",
+    situation: "Il tuo collega Marco ti chiede 'Tutto bene?' in ufficio. È un lunedì normale, niente di speciale.",
+    situationEn: "Your colleague Marco asks 'Tutto bene?' at the office. It's a normal Monday, nothing special.",
+    character: "Tu — giorno ordinario in ufficio",
+    choices: [
+      { text: "Sì, tutto bene. Il solito. Tu?", rank: 1, feedback: "Perfetto! Natural, matches the energy of a routine Monday, and bounces the question back." },
+      { text: "Alla grande!", rank: 3, feedback: "A bit much for a regular Monday with nothing to report. Save alla grande for when you mean it." },
+      { text: "Non c'è male.", rank: 2, feedback: "Fine, but slightly negative-leaning for an ordinary day. Tutto bene is the more natural mirror response." },
+    ],
+    bestAnswer: "Sì, tutto bene. Il solito. Tu?"
+  },
+
+  // ★ MAI STATO MEGLIO
+  {
+    phase: "response",
+    situation: "Il tuo amico Tommaso ti chiede 'Come va la vita?' — Sei appena tornato da una vacanza fantastica in Sardegna e ti senti ricaricato.",
+    situationEn: "Your friend Tommaso asks 'Come va la vita?' — You just got back from an amazing vacation in Sardinia and you feel recharged.",
+    character: "Tu — appena tornato da una vacanza fantastica",
+    choices: [
+      { text: "Mai stato meglio! Sono appena tornato dalla Sardegna.", rank: 1, feedback: "Perfetto! Mai stato meglio captures that peak-life feeling — everything is clicking." },
+      { text: "Bene, grazie.", rank: 3, feedback: "You're glowing from the best vacation of your life and you say bene grazie? Come on!" },
+      { text: "Alla grande!", rank: 2, feedback: "Great energy, but mai stato meglio is even stronger — it says this is the best you've EVER felt." },
+    ],
+    bestAnswer: "Mai stato meglio! Sono appena tornato dalla Sardegna."
+  },
+
+  // ★ DA FAVOLA
+  {
+    phase: "response",
+    situation: "La tua amica Elena ti chiede 'Come va la vita?' — Hai appena iniziato una relazione nuova e sei contentissimo.",
+    situationEn: "Your friend Elena asks 'Come va la vita?' — You just started a new relationship and you're over the moon.",
+    character: "Tu — nuova relazione, felicissimo",
+    choices: [
+      { text: "Da favola! Ho conosciuto una persona fantastica...", rank: 1, feedback: "Perfetto! Da favola is colorful and joyful — and it opens the door for her to ask more." },
+      { text: "Non c'è male.", rank: 3, feedback: "You're floating on air from a new relationship and you say non c'è male?! Show some emotion!" },
+      { text: "Mai stato meglio!", rank: 2, feedback: "Great energy! Da favola is slightly more colorful and inviting, but this works too." },
+    ],
+    bestAnswer: "Da favola! Ho conosciuto una persona fantastica..."
+  },
+
+  // ★ NON MI LAMENTO / NON MI POSSO LAMENTARE
+  {
+    phase: "response",
+    situation: "Il tuo amico Simone ti chiede 'Che mi racconti?' — La vita va bene, lavoro stabile, niente di eccitante.",
+    situationEn: "Your friend Simone asks 'Che mi racconti?' — Life is fine, stable job, nothing exciting.",
+    character: "Tu — vita stabile, niente di nuovo",
+    choices: [
+      { text: "Non mi lamento! Il solito: lavoro, casa... tu piuttosto, che mi racconti?", rank: 1, feedback: "Perfetto! Non mi lamento is honest-positive, il solito explains why, and you flip it back to him. Very natural." },
+      { text: "Bene.", rank: 3, feedback: "He asked che mi racconti — he wants conversation, not one word. Give him something!" },
+      { text: "Tutto bene, sì.", rank: 2, feedback: "Better, but still thin for che mi racconti. This greeting invites you to actually talk." },
+    ],
+    bestAnswer: "Non mi lamento! Il solito: lavoro, casa... tu piuttosto, che mi racconti?"
+  },
+
+  // ★ COSÌ COSÌ
+  {
+    phase: "response",
+    situation: "La tua amica Silvia ti chiede 'Come stai?' — Non stai male, ma non stai neanche bene. Una giornata grigia.",
+    situationEn: "Your friend Silvia asks 'Come stai?' — You're not bad, but not good either. A grey kind of day.",
+    character: "Tu — giornata grigia, né bene né male",
+    choices: [
+      { text: "Così così... una di quelle giornate, sai?", rank: 1, feedback: "Perfetto! Così così captures that middle ground perfectly — not complaining, just being real." },
+      { text: "Bene, grazie!", rank: 3, feedback: "That's not honest. You're having a grey day — it's okay to say so to a friend." },
+      { text: "Insomma...", rank: 2, feedback: "Also works, but insomma leans slightly more negative. Così così is a cleaner 'meh.'" },
+    ],
+    bestAnswer: "Così così... una di quelle giornate, sai?"
+  },
+
+  // ★ NON C'È MALE
+  {
+    phase: "response",
+    situation: "Un conoscente che vedi ogni tanto al bar ti chiede 'Come va?' — Le cose vanno abbastanza bene, niente di speciale.",
+    situationEn: "An acquaintance you see occasionally at the bar asks 'Come va?' — Things are going fairly well, nothing special.",
+    character: "Tu — risposta a un conoscente",
+    choices: [
+      { text: "Non c'è male, grazie. E tu?", rank: 1, feedback: "Perfetto! Non c'è male is slightly positive ('no bad here'), polite, and perfect for an acquaintance." },
+      { text: "Da favola!", rank: 3, feedback: "Overly enthusiastic for an acquaintance making small talk. Keep it proportional." },
+      { text: "Bene, grazie.", rank: 2, feedback: "Also fine, but non c'è male has more personality and is very Italian." },
+    ],
+    bestAnswer: "Non c'è male, grazie. E tu?"
+  },
+
+  // ★ INSOMMA
+  {
+    phase: "response",
+    situation: "Tua madre ti chiama e ti chiede 'Come stai, tesoro?' — Le cose non vanno benissimo. Sei stanco e un po' stressato.",
+    situationEn: "Your mom calls and asks 'Come stai, tesoro?' — Things aren't great. You're tired and a bit stressed.",
+    character: "Tu — stanco e stressato, parli con la mamma",
+    choices: [
+      { text: "Insomma, mamma... sono un po' stanco. Ma niente di grave.", rank: 1, feedback: "Perfetto! Insomma signals 'it's complicated' while being honest with your mom but reassuring." },
+      { text: "Alla grande!", rank: 3, feedback: "Your mom will see right through this. Moms always know. Be real with her." },
+      { text: "Me la cavo.", rank: 2, feedback: "Honest, but a bit cold for your mom. Insomma with some detail is warmer and more natural." },
+    ],
+    bestAnswer: "Insomma, mamma... sono un po' stanco. Ma niente di grave."
+  },
+
+  // ★ SI TIRA AVANTI
+  {
+    phase: "response",
+    situation: "Il tuo amico Alessio ti chiede 'Come va?' al telefono. Il lavoro è duro, i soldi sono pochi, ma vai avanti.",
+    situationEn: "Your friend Alessio asks 'Come va?' on the phone. Work is tough, money is tight, but you keep going.",
+    character: "Tu — tempi duri ma resisti",
+    choices: [
+      { text: "Si tira avanti... il lavoro è duro ma ce la facciamo.", rank: 1, feedback: "Perfetto! Si tira avanti is that stoic Italian resilience — things are hard but you're not giving up." },
+      { text: "Tutto bene!", rank: 3, feedback: "Not honest. Things aren't tutto bene — your friend can handle the truth." },
+      { text: "Non troppo bene.", rank: 2, feedback: "Honest, but si tira avanti has more personality — it shows you're fighting through it, not just suffering." },
+    ],
+    bestAnswer: "Si tira avanti... il lavoro è duro ma ce la facciamo."
+  },
+
+  // ★ NON BENISSIMO
+  {
+    phase: "response",
+    situation: "Il tuo collega Filippo ti chiede 'Tutto bene?' — In realtà hai dormito malissimo e hai mal di testa.",
+    situationEn: "Your colleague Filippo asks 'Tutto bene?' — Actually you slept terribly and have a headache.",
+    character: "Tu — notte brutta, mal di testa",
+    choices: [
+      { text: "Non benissimo... ho dormito malissimo stanotte.", rank: 1, feedback: "Perfetto! Non benissimo is honest without being dramatic — understated and opens the door for sympathy." },
+      { text: "Bene, grazie!", rank: 3, feedback: "You look terrible, you have a headache — he'll know you're lying. Just be honest." },
+      { text: "Da schifo.", rank: 2, feedback: "A bit strong for a bad night's sleep at the office. Non benissimo is more measured." },
+    ],
+    bestAnswer: "Non benissimo... ho dormito malissimo stanotte."
+  },
+
+  // ★ HO VISTO GIORNI MIGLIORI
+  {
+    phase: "response",
+    situation: "Il tuo amico Luca ti chiede 'Come butta?' — Hai perso il lavoro e la macchina si è rotta.",
+    situationEn: "Your friend Luca asks 'Come butta?' — You lost your job and your car broke down.",
+    character: "Tu — settimana terribile, amico stretto",
+    choices: [
+      { text: "Ho visto giorni migliori... è stata una settimana da schifo.", rank: 1, feedback: "Perfetto! Ho visto giorni migliori is expressive and a bit self-deprecating — honest with a close friend without being a total downer." },
+      { text: "Bene, grazie.", rank: 3, feedback: "Your friend used come butta — he wants a real answer. And things are NOT bene. Be real!" },
+      { text: "Insomma...", rank: 2, feedback: "Honest but vague. With a close friend, you can be more expressive about how bad things are." },
+    ],
+    bestAnswer: "Ho visto giorni migliori... è stata una settimana da schifo."
+  },
+
+  // ★ SONO STATO MEGLIO
+  {
+    phase: "response",
+    situation: "La tua amica Serena ti chiede 'Come stai?' — Hai l'influenza, sei a letto con la febbre.",
+    situationEn: "Your friend Serena asks 'Come stai?' — You have the flu, you're in bed with a fever.",
+    character: "Tu — influenza, a letto con la febbre",
+    choices: [
+      { text: "Sono stato meglio... ho la febbre e sto a letto.", rank: 1, feedback: "Perfetto! Sono stato meglio is understated and honest — 'I've been better' says it all without being dramatic." },
+      { text: "Non c'è male.", rank: 3, feedback: "You have a fever and you're in bed! Non c'è male is way too optimistic here." },
+      { text: "Non benissimo.", rank: 2, feedback: "Honest, but sono stato meglio is more expressive and colorful for this situation." },
+    ],
+    bestAnswer: "Sono stato meglio... ho la febbre e sto a letto."
+  },
+
+  // ★ ME LA CAVO
+  {
+    phase: "response",
+    situation: "Tuo zio ti chiede 'Come vanno le cose?' alla cena di famiglia. Ti sei trasferito da solo in una città nuova — non è facile, ma sopravvivi.",
+    situationEn: "Your uncle asks 'Come vanno le cose?' at a family dinner. You moved alone to a new city — it's not easy, but you're surviving.",
+    character: "Tu — nuova città, ti arrangi",
+    choices: [
+      { text: "Me la cavo! Non è facile ma piano piano mi sto ambientando.", rank: 1, feedback: "Perfetto! Me la cavo says 'I'm managing' — honest about the difficulty but showing resilience." },
+      { text: "Alla grande!", rank: 3, feedback: "Too positive for a situation that's actually been tough. Your family can handle honesty." },
+      { text: "Si tira avanti.", rank: 2, feedback: "Similar energy, but me la cavo is slightly more personal — it's about YOUR effort to get by." },
+    ],
+    bestAnswer: "Me la cavo! Non è facile ma piano piano mi sto ambientando."
+  },
+
+  // ★ IL SOLITO
+  {
+    phase: "response",
+    situation: "Il tuo amico Roberto ti chiede 'Che si dice?' al bar. Niente di nuovo — lavoro, palestra, casa. La routine.",
+    situationEn: "Your friend Roberto asks 'Che si dice?' at the bar. Nothing new — work, gym, home. The routine.",
+    character: "Tu — routine totale",
+    choices: [
+      { text: "Il solito, dai... lavoro, palestra, casa. Tu?", rank: 1, feedback: "Perfetto! Il solito is the honest 'same old same old' — and flipping it to tu keeps the conversation going." },
+      { text: "Da favola!", rank: 3, feedback: "There's nothing da favola about your routine week! Be real." },
+      { text: "Non c'è male.", rank: 2, feedback: "Fine, but il solito is more specific and descriptive — it paints the picture of routine life." },
+    ],
+    bestAnswer: "Il solito, dai... lavoro, palestra, casa. Tu?"
+  },
+
+  // ★ Formal response to professor
+  {
+    phase: "response",
+    situation: "Incontri il tuo vecchio professore all'università di Padova. Ti chiede 'Come sta?' con un sorriso.",
+    situationEn: "You run into your old professor at the University of Padova. He asks 'Come sta?' with a smile.",
+    character: "Tu — risposta formale al professore",
+    choices: [
+      { text: "Bene, grazie, professore. E Lei?", rank: 1, feedback: "Perfetto! Formal, respectful, uses Lei, addresses him properly. Textbook-perfect." },
+      { text: "Alla grande, prof!", rank: 3, feedback: "Too casual for a professor. Keep the formality unless he invites you to use tu." },
+      { text: "Non c'è male, grazie.", rank: 2, feedback: "Acceptable, but bene grazie is more standard and polished in a formal exchange." },
+    ],
+    bestAnswer: "Bene, grazie, professore. E Lei?"
+  },
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let state = {
+  mode: "menu",      // menu | training | results
+  multipleChoice: true,
+  filter: "all",
+  scenarioSet: [],
+  currentIndex: 0,
+  selected: null,
+  typedAnswer: "",
+  showResult: false,
+  score: [],
+  shuffledChoices: [],
+};
+
+const PHASE_LABELS = {
+  greeting: "Saluto — The Opening",
+  followup: "Come stai? — The Follow-Up",
+  response: "La Risposta — Your Answer"
+};
+
+const PHASE_COLORS = {
+  greeting: { accent: "#4CAF50", light: "#E8F5E9" },
+  followup: { accent: "#E65100", light: "#FFF3E0" },
+  response: { accent: "#5C6BC0", light: "#E8EAF6" }
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function currentScenario() {
+  return state.scenarioSet[state.currentIndex] || null;
+}
+
+function phaseColor() {
+  const s = currentScenario();
+  return s ? PHASE_COLORS[s.phase] : PHASE_COLORS.greeting;
+}
+
+// ═══════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════
+function startTraining(filterType) {
+  const filtered = filterType === "all"
+    ? SCENARIOS
+    : SCENARIOS.filter(s => s.phase === filterType);
+  const set = shuffle(filtered);
+  state.scenarioSet = set;
+  state.currentIndex = 0;
+  state.selected = null;
+  state.typedAnswer = "";
+  state.showResult = false;
+  state.score = [];
+  state.shuffledChoices = shuffle(set[0].choices);
+  state.mode = "training";
+  state.filter = filterType;
+  render();
+}
+
+function handleSelect(choice) {
+  if (state.showResult) return;
+  state.selected = choice;
+  state.showResult = true;
+  state.score.push({ scenario: currentScenario(), chosen: choice, rank: choice.rank });
+  render();
+}
+
+function handleTypeSubmit() {
+  if (!state.typedAnswer.trim() || state.showResult) return;
+  const scenario = currentScenario();
+  const normalized = state.typedAnswer.trim().toLowerCase().replace(/[!?.,;'"""]/g, "");
+
+  let matchedChoice = null;
+  for (const c of scenario.choices) {
+    const cNorm = c.text.toLowerCase().replace(/[!?.,;'"""]/g, "");
+    const cWords = cNorm.split(/\s+/).slice(0, 4).join(" ");
+    const nWords = normalized.split(/\s+/).slice(0, 4).join(" ");
+    if (normalized.includes(cWords) || cNorm.includes(nWords) || nWords.includes(cWords)) {
+      if (!matchedChoice || c.rank < matchedChoice.rank) {
+        matchedChoice = c;
+      }
+    }
+  }
+
+  if (!matchedChoice) {
+    const best = scenario.choices.find(c => c.rank === 1);
+    const bestNorm = best.text.toLowerCase().replace(/[!?.,;'"""]/g, "");
+    const bestKeywords = bestNorm.split(/\s+/).filter(w => w.length > 2).slice(0, 3);
+    const matchCount = bestKeywords.filter(kw => normalized.includes(kw)).length;
+    if (matchCount >= 2) {
+      matchedChoice = best;
+    }
+  }
+
+  const result = matchedChoice || {
+    text: state.typedAnswer,
+    rank: 0,
+    feedback: "The best answer here was: \"" + scenario.bestAnswer + "\" — " + scenario.choices.find(c => c.rank === 1).feedback
+  };
+
+  state.selected = result;
+  state.showResult = true;
+  state.score.push({ scenario: scenario, chosen: result, rank: result.rank });
+  render();
+}
+
+function nextScenario() {
+  if (state.currentIndex + 1 >= state.scenarioSet.length) {
+    state.mode = "results";
+    render();
+    return;
+  }
+  state.currentIndex++;
+  state.selected = null;
+  state.typedAnswer = "";
+  state.showResult = false;
+  state.shuffledChoices = shuffle(state.scenarioSet[state.currentIndex].choices);
+  render();
+}
+
+function goMenu() {
+  state.mode = "menu";
+  render();
+}
+
+function toggleMC() {
+  state.multipleChoice = !state.multipleChoice;
+  if (!state.showResult) {
+    state.selected = null;
+    state.typedAnswer = "";
+  }
+  render();
+}
+
+// ═══════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════
+function render() {
+  const app = document.getElementById("app");
+
+  if (state.mode === "menu") {
+    renderMenu(app);
+  } else if (state.mode === "training") {
+    renderTraining(app);
+  } else {
+    renderResults(app);
+  }
+}
+
+function renderMenu(app) {
+  const greetingCount = SCENARIOS.filter(s => s.phase === "greeting").length;
+  const followupCount = SCENARIOS.filter(s => s.phase === "followup").length;
+  const responseCount = SCENARIOS.filter(s => s.phase === "response").length;
+
+  app.innerHTML = `
+    <div class="banner"><h1>Saluti e Risposte</h1></div>
+    <div class="banner-sub"><span>L'Italiano Vero — Trainer</span></div>
+
+    <p class="menu-intro">
+      Italian scenarios. Real greetings. You choose how to respond.<br>
+      Each choice is ranked — pick the most natural one for the situation.
+    </p>
+
+    <div class="toggle-row">
+      <span class="toggle-label ${state.multipleChoice ? 'active' : ''}">Multiple Choice</span>
+      <button class="toggle-btn" id="toggleBtn" style="background:${state.multipleChoice ? '#4CAF50' : '#E65100'}">
+        <div class="toggle-knob" style="left:${state.multipleChoice ? '27px' : '3px'}"></div>
+      </button>
+      <span class="toggle-label ${!state.multipleChoice ? 'active-type' : ''}">Free Type</span>
+    </div>
+
+    <div id="menuButtons">
+      <button class="menu-btn" data-filter="all" style="border-left:4px solid #8B0000">
+        <div class="menu-btn-title" style="color:#8B0000">Tutto — All ${SCENARIOS.length} Scenarios</div>
+        <div class="menu-btn-desc">Greetings, follow-ups, and responses mixed together</div>
+      </button>
+      <button class="menu-btn" data-filter="greeting" style="border-left:4px solid #4CAF50">
+        <div class="menu-btn-title" style="color:#4CAF50">Saluti — Openings (${greetingCount})</div>
+        <div class="menu-btn-desc">Ciao, buongiorno, salve, ehilà, pronto...</div>
+      </button>
+      <button class="menu-btn" data-filter="followup" style="border-left:4px solid #E65100">
+        <div class="menu-btn-title" style="color:#E65100">Come stai? — Follow-Ups (${followupCount})</div>
+        <div class="menu-btn-desc">Come va, che mi racconti, come butta, che si dice...</div>
+      </button>
+      <button class="menu-btn" data-filter="response" style="border-left:4px solid #5C6BC0">
+        <div class="menu-btn-title" style="color:#5C6BC0">Risposte — Responses (${responseCount})</div>
+        <div class="menu-btn-desc">Alla grande, insomma, si tira avanti, sono stato meglio...</div>
+      </button>
+    </div>
+  `;
+
+  document.getElementById("toggleBtn").addEventListener("click", () => {
+    state.multipleChoice = !state.multipleChoice;
+    render();
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => startTraining(btn.dataset.filter));
+  });
+}
+
+function renderTraining(app) {
+  const sc = currentScenario();
+  const pc = phaseColor();
+  const progress = ((state.currentIndex + (state.showResult ? 1 : 0)) / state.scenarioSet.length) * 100;
+
+  let choicesHTML = "";
+
+  if (state.multipleChoice) {
+    state.shuffledChoices.forEach((choice, i) => {
+      const isSelected = state.selected && state.selected.text === choice.text;
+      const isBest = state.showResult && choice.rank === 1;
+      const isOkay = state.showResult && choice.rank === 2 && isSelected;
+      const isWrong = state.showResult && choice.rank >= 3 && isSelected;
+
+      let borderColor = "rgba(255,255,255,0.08)";
+      let bgColor = "rgba(255,255,255,0.03)";
+      let opacity = 1;
+
+      if (state.showResult) {
+        if (isBest) { borderColor = "#4CAF50"; bgColor = "rgba(76,175,80,0.12)"; }
+        else if (isOkay) { borderColor = "#FF9800"; bgColor = "rgba(255,152,0,0.1)"; }
+        else if (isWrong) { borderColor = "#f44336"; bgColor = "rgba(244,67,54,0.1)"; }
+        if (!isSelected && !isBest) opacity = 0.5;
+      }
+
+      let feedbackHTML = "";
+      if (state.showResult && (isBest || isSelected)) {
+        const color = isBest ? "#4CAF50" : isOkay ? "#FF9800" : "#f44336";
+        const icon = isBest ? "★" : isOkay ? "●" : "✕";
+        const rankLabel = choice.rank === 1 ? "Best choice" : choice.rank === 2 ? "Acceptable" : "Not ideal for this situation";
+        feedbackHTML = `
+          <div class="choice-feedback" style="color:${color}">${icon} ${choice.feedback}</div>
+          <div class="choice-rank">Rank: ${rankLabel}</div>
+        `;
+      }
+
+      choicesHTML += `
+        <button class="choice-btn" data-choice="${i}"
+          style="border-color:${borderColor};background:${bgColor};opacity:${opacity}"
+          ${state.showResult ? 'disabled' : ''}>
+          ${choice.text}
+          ${feedbackHTML}
+        </button>
+      `;
+    });
+  } else {
+    choicesHTML = `
+      <div class="type-row">
+        <input type="text" class="type-input" id="typeInput"
+          placeholder="Scrivi la tua risposta..."
+          value="${state.typedAnswer}"
+          ${state.showResult ? 'disabled' : ''}>
+        ${!state.showResult ? `<button class="type-submit" id="typeSubmit" style="background:${pc.accent}">→</button>` : ''}
+      </div>
+    `;
+
+    if (state.showResult && state.selected) {
+      const color = state.selected.rank === 1 ? "#4CAF50" : state.selected.rank === 2 ? "#FF9800" : "#f44336";
+      const label = state.selected.rank === 1 ? "★ Perfetto!" : state.selected.rank === 2 ? "● Buono!" : "Da rivedere";
+      choicesHTML += `
+        <div class="type-result" style="background:${color}18;border:1px solid ${color}55">
+          <div class="type-result-label" style="color:${color}">${label}</div>
+          <div class="type-result-text">${state.selected.feedback}</div>
+        </div>
+      `;
+    }
+  }
+
+  app.innerHTML = `
+    <div class="header-row">
+      <button class="back-btn" id="backBtn">← Menu</button>
+      <div class="toggle-row" style="margin:0;gap:8px">
+        <span class="toggle-label" style="font-size:11px;color:${state.multipleChoice ? '#4CAF50' : '#888'}">MC</span>
+        <button class="toggle-btn" id="toggleBtn2" style="width:40px;height:22px;background:${state.multipleChoice ? '#4CAF50' : '#E65100'}">
+          <div class="toggle-knob" style="width:17px;height:17px;top:2.5px;left:${state.multipleChoice ? '20px' : '3px'}"></div>
+        </button>
+        <span class="toggle-label" style="font-size:11px;color:${!state.multipleChoice ? '#E65100' : '#888'}">Type</span>
+      </div>
+      <span class="counter">${state.currentIndex + 1} / ${state.scenarioSet.length}</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:${progress}%;background:${pc.accent}"></div>
+    </div>
+
+    <div class="text-center">
+      <div class="phase-tag" style="background:${pc.accent}22;border:1px solid ${pc.accent}55">
+        <span style="color:${pc.accent}">${PHASE_LABELS[sc.phase]}</span>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-character" style="color:${pc.accent}">${sc.character}</div>
+      <p class="scenario-it">${sc.situation}</p>
+      <p class="scenario-en">${sc.situationEn}</p>
+    </div>
+
+    <p class="prompt-text">${sc.phase === "response" ? "Come rispondi?" : "Cosa dici?"}</p>
+
+    <div id="choicesArea">${choicesHTML}</div>
+
+    ${state.showResult ? `
+      <button class="next-btn" id="nextBtn" style="background:${pc.accent}">
+        ${state.currentIndex + 1 >= state.scenarioSet.length ? "VEDI I RISULTATI →" : "AVANTI →"}
+      </button>
+    ` : ''}
+  `;
+
+  // Event listeners
+  document.getElementById("backBtn").addEventListener("click", goMenu);
+  document.getElementById("toggleBtn2").addEventListener("click", toggleMC);
+
+  if (state.multipleChoice) {
+    document.querySelectorAll("[data-choice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        handleSelect(state.shuffledChoices[parseInt(btn.dataset.choice)]);
+      });
+    });
+  } else {
+    const input = document.getElementById("typeInput");
+    if (input) {
+      input.addEventListener("input", (e) => { state.typedAnswer = e.target.value; });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") handleTypeSubmit(); });
+      if (!state.showResult) setTimeout(() => input.focus(), 50);
+    }
+    const submitBtn = document.getElementById("typeSubmit");
+    if (submitBtn) submitBtn.addEventListener("click", handleTypeSubmit);
+  }
+
+  const nextBtn = document.getElementById("nextBtn");
+  if (nextBtn) nextBtn.addEventListener("click", nextScenario);
+}
+
+function renderResults(app) {
+  const perfect = state.score.filter(s => s.rank === 1).length;
+  const good = state.score.filter(s => s.rank === 2).length;
+  const miss = state.score.filter(s => s.rank >= 3 || s.rank === 0).length;
+
+  let rowsHTML = "";
+  state.score.forEach(s => {
+    const color = s.rank === 1 ? "#4CAF50" : s.rank === 2 ? "#FF9800" : "#f44336";
+    const bestNote = s.rank !== 1 ? `<span class="result-best">→ Best: ${s.scenario.bestAnswer}</span>` : "";
+    rowsHTML += `
+      <div class="result-row" style="border-left:3px solid ${color}">
+        <div class="result-char">${s.scenario.character}</div>
+        <div><span class="result-chosen" style="color:${color}">${s.chosen.text}</span>${bestNote}</div>
+      </div>
+    `;
+  });
+
+  app.innerHTML = `
+    <h2 class="results-title">RISULTATI</h2>
+    <p class="results-sub">${state.scenarioSet.length} scenarios completed</p>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num" style="color:#4CAF50">${perfect}</div>
+        <div class="stat-label">★ Perfetto!</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="color:#FF9800">${good}</div>
+        <div class="stat-label">● Buono</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="color:#f44336">${miss}</div>
+        <div class="stat-label">✕ Da rivedere</div>
+      </div>
+    </div>
+
+    ${rowsHTML}
+
+    <button class="restart-btn" id="restartBtn">RICOMINCIAMO — Start Over</button>
+  `;
+
+  document.getElementById("restartBtn").addEventListener("click", goMenu);
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+render();
+</script>
+</body>
+</html>
